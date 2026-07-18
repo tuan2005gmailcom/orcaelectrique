@@ -41,18 +41,18 @@ Ce dépôt se concentre sur la partie **électronique et embarquée** : récepti
 
 ## Cahier des charges
 
-| Exigence | Objectif du projet |
-|---|---|
-| Propulsion | Commander un moteur brushless d’au moins **1500 W** |
-| Déplacement | Marche avant et marche arrière |
-| Vitesse | Accélération progressive et plusieurs niveaux de vitesse |
-| Freinage | Commande de freinage ou d’arrêt de sécurité |
-| Direction | Tourner à gauche et à droite avec un vérin électrique |
-| Portée radio | Au moins **50 m** |
-| Autonomie | Au moins **1 heure** |
-| Charge tractée | Embarcation prévue pour deux personnes |
-| Alimentation | Batterie lithium **48 V** avec BMS intégré |
-| Actionneur de direction | Vérin électrique 12 V, course annoncée d’environ **300 mm** |
+| Exigence                | Objectif du projet                                                   |
+| ----------------------- | -------------------------------------------------------------------- |
+| Propulsion              | Commander un moteur brushless d’au moins**1500 W**            |
+| Déplacement            | Marche avant et marche arrière                                      |
+| Vitesse                 | Accélération progressive et plusieurs niveaux de vitesse           |
+| Freinage                | Commande de freinage ou d’arrêt de sécurité                      |
+| Direction               | Tourner à gauche et à droite avec un vérin électrique            |
+| Portée radio           | Au moins**50 m**                                               |
+| Autonomie               | Au moins**1 heure**                                            |
+| Charge tractée         | Embarcation prévue pour deux personnes                              |
+| Alimentation            | Batterie lithium**48 V** avec BMS intégré                    |
+| Actionneur de direction | Vérin électrique 12 V, course annoncée d’environ**300 mm** |
 
 Le cahier des charges demandait un moteur d’au moins 1500 W. La configuration documentée dans ce dépôt utilise un kit VEVOR annoncé à **48 V et 1800 W**.
 
@@ -112,20 +112,20 @@ Autres diagrammes disponibles :
 
 ## Matériel utilisé
 
-| Élément | Rôle dans le système |
-|---|---|
-| **XIAO ESP32-C6** | Traitement des commandes et communications UART, SPI et I²C |
-| **BetaFPV LiteRadio 3** | Radiocommande utilisée par l’opérateur |
-| **Récepteur ExpressLRS Nano 2,4 GHz** | Réception radio et transmission des canaux en CRSF |
-| **Moteur brushless VEVOR 48 V, 1800 W** | Propulsion principale |
-| **Contrôleur brushless** | Commande électrique du moteur, sens, frein et sélection de vitesse |
-| **Batterie lithium 48 V avec BMS** | Source d’énergie principale |
-| **MCP4921** | DAC 12 bits pour générer la consigne analogique d’accélération |
-| **MCP6V01** | Adaptation et amplification de la tension issue du DAC |
-| **PCF8574 / PCF8574A** | Extension de huit sorties numériques par I²C |
-| **Relais** | Création des contacts secs attendus par le contrôleur moteur et le vérin |
-| **Vérin électrique 12 V** | Orientation mécanique de l’orque |
-| **Carte conçue sous EAGLE** | Intégration des interfaces, relais et alimentations |
+| Élément                                     | Rôle dans le système                                                      |
+| --------------------------------------------- | --------------------------------------------------------------------------- |
+| **XIAO ESP32-C6**                       | Traitement des commandes et communications UART, SPI et I²C                |
+| **BetaFPV LiteRadio 3**                 | Radiocommande utilisée par l’opérateur                                   |
+| **Récepteur ExpressLRS Nano 2,4 GHz**  | Réception radio et transmission des canaux en CRSF                         |
+| **Moteur brushless VEVOR 48 V, 1800 W** | Propulsion principale                                                       |
+| **Contrôleur brushless**               | Commande électrique du moteur, sens, frein et sélection de vitesse        |
+| **Batterie lithium 48 V avec BMS**      | Source d’énergie principale                                               |
+| **MCP4921**                             | DAC 12 bits pour générer la consigne analogique d’accélération         |
+| **MCP6V01**                             | Adaptation et amplification de la tension issue du DAC                      |
+| **PCF8574 / PCF8574A**                  | Extension de huit sorties numériques par I²C                              |
+| **Relais**                              | Création des contacts secs attendus par le contrôleur moteur et le vérin |
+| **Vérin électrique 12 V**             | Orientation mécanique de l’orque                                          |
+| **Carte conçue sous EAGLE**            | Intégration des interfaces, relais et alimentations                        |
 
 ### Aperçu des composants réels
 
@@ -196,14 +196,14 @@ Le contrôleur du kit moteur dispose de plusieurs connecteurs de commande à fai
 
 ### Tableau de correspondance
 
-| Fonction | Fils du contrôleur | Action électrique | Raccordement au relais | Sortie utilisée dans le firmware |
-|---|---|---|---|---|
-| **Mise en marche / Keyswitch** | Rouge `P+` et orange `VCC` | Relier le positif batterie à l’entrée d’alimentation logique du contrôleur | Rouge sur `COM`, orange sur `NO` | Bit 0 du PCF8574 |
-| **Frein bas niveau** | Violet `Brake` et noir `GND` | Mettre le fil violet à la masse | Violet sur `COM`, noir sur `NO` | Bit 4, associé à l’arrêt d’urgence dans le code |
-| **Marche arrière** | Marron `Reverse` et noir `GND` | Mettre le fil marron à la masse | Marron sur `COM`, noir sur `NO` | Bit 3 |
-| **Vitesse moyenne K1** | Bleu `K1` et noir `GND` | Mettre le fil bleu à la masse | Bleu sur `COM`, noir sur `NO` | Relais associé au bit 1 à vérifier |
-| **Vitesse faible K2** | Jaune `K2` et noir `GND` | Mettre le fil jaune à la masse | Jaune sur `COM`, noir sur `NO` | Bit 2 |
-| **Accélérateur** | Rouge `+4,3 V`, noir `GND`, marron `Signal` | Appliquer une tension analogique sur le fil signal | Sortie analogique adaptée vers le marron, masse commune sur le noir | MCP4921 piloté en SPI |
+| Fonction                             | Fils du contrôleur                              | Action électrique                                                              | Raccordement au relais                                               | Sortie utilisée dans le firmware                    |
+| ------------------------------------ | ------------------------------------------------ | ------------------------------------------------------------------------------- | -------------------------------------------------------------------- | ---------------------------------------------------- |
+| **Mise en marche / Keyswitch** | Rouge`P+` et orange `VCC`                    | Relier le positif batterie à l’entrée d’alimentation logique du contrôleur | Rouge sur`COM`, orange sur `NO`                                  | Bit 0 du PCF8574                                     |
+| **Frein bas niveau**           | Violet`Brake` et noir `GND`                  | Mettre le fil violet à la masse                                                | Violet sur`COM`, noir sur `NO`                                   | Bit 4, associé à l’arrêt d’urgence dans le code |
+| **Marche arrière**            | Marron`Reverse` et noir `GND`                | Mettre le fil marron à la masse                                                | Marron sur`COM`, noir sur `NO`                                   | Bit 3                                                |
+| **Vitesse moyenne K1**         | Bleu`K1` et noir `GND`                       | Mettre le fil bleu à la masse                                                  | Bleu sur`COM`, noir sur `NO`                                     | Relais associé au bit 1 à vérifier                |
+| **Vitesse faible K2**          | Jaune`K2` et noir `GND`                      | Mettre le fil jaune à la masse                                                 | Jaune sur`COM`, noir sur `NO`                                    | Bit 2                                                |
+| **Accélérateur**             | Rouge`+4,3 V`, noir `GND`, marron `Signal` | Appliquer une tension analogique sur le fil signal                              | Sortie analogique adaptée vers le marron, masse commune sur le noir | MCP4921 piloté en SPI                               |
 
 ### Frein et marche arrière
 
@@ -228,11 +228,11 @@ Le contrôleur du kit moteur dispose de plusieurs connecteurs de commande à fai
 
 D’après le relevé du contrôleur :
 
-| État de K1 et K2 | Vitesse physique attendue |
-|---|---|
-| Bleu K1 relié au GND | Vitesse **moyenne** |
-| Jaune K2 relié au GND | Vitesse **faible** |
-| Aucun des deux relié au GND | Vitesse **élevée** par défaut |
+| État de K1 et K2            | Vitesse physique attendue             |
+| ---------------------------- | ------------------------------------- |
+| Bleu K1 relié au GND        | Vitesse**moyenne**              |
+| Jaune K2 relié au GND       | Vitesse**faible**               |
+| Aucun des deux relié au GND | Vitesse**élevée** par défaut |
 
 > **Point important :** le firmware intégré actuel nomme `Normal` l’état où K1 et K2 sont ouverts et `Max` l’état où le relais du bit 1 est actif. Ce comportement semble inverser les modes **Normal** et **Max** par rapport au relevé de câblage ci-dessus. Il faut confirmer le câblage des relais puis corriger la table ou le firmware avant un essai de puissance.
 
@@ -283,45 +283,45 @@ Le port USB de diagnostic du programme est initialisé à **115200 bauds**. La l
 [adresse / synchronisation] [longueur] [type] [payload] [CRC8]
 ```
 
-| Champ | Taille | Description |
-|---|---:|---|
-| Adresse / synchronisation | 1 octet | Identifie la destination ou le début de la trame ; `0xC8` est couramment associé au contrôleur de vol |
-| Longueur | 1 octet | Nombre d’octets qui suivent : type, payload et CRC |
-| Type | 1 octet | Nature des données transportées |
-| Payload | Jusqu’à 60 octets | Données utiles |
-| CRC8 | 1 octet | Contrôle d’intégrité, polynôme `0xD5`, calculé du type jusqu’à la fin du payload |
+| Champ                     |              Taille | Description                                                                                               |
+| ------------------------- | ------------------: | --------------------------------------------------------------------------------------------------------- |
+| Adresse / synchronisation |             1 octet | Identifie la destination ou le début de la trame ;`0xC8` est couramment associé au contrôleur de vol |
+| Longueur                  |             1 octet | Nombre d’octets qui suivent : type, payload et CRC                                                       |
+| Type                      |             1 octet | Nature des données transportées                                                                         |
+| Payload                   | Jusqu’à 60 octets | Données utiles                                                                                           |
+| CRC8                      |             1 octet | Contrôle d’intégrité, polynôme`0xD5`, calculé du type jusqu’à la fin du payload                 |
 
 La taille totale maximale documentée est de **64 octets**.
 
 ### Types de trames utiles
 
-| Type | Nom | Utilisation |
-|---:|---|---|
-| `0x16` | Canaux RC compressés | Jusqu’à 16 canaux, codés sur 11 bits et compactés dans le payload |
-| `0x14` | Link Statistics | RSSI, qualité de liaison, SNR, puissance RF et statistiques montantes/descendantes |
-| `0x08` | Battery Sensor | Tension, courant, capacité consommée et pourcentage restant |
-| `0x02` | GPS | Latitude, longitude, vitesse, cap et altitude |
-| `0x29` | Device Information | Nom du périphérique, version du firmware et révision matérielle |
+|     Type | Nom                   | Utilisation                                                                         |
+| -------: | --------------------- | ----------------------------------------------------------------------------------- |
+| `0x16` | Canaux RC compressés | Jusqu’à 16 canaux, codés sur 11 bits et compactés dans le payload               |
+| `0x14` | Link Statistics       | RSSI, qualité de liaison, SNR, puissance RF et statistiques montantes/descendantes |
+| `0x08` | Battery Sensor        | Tension, courant, capacité consommée et pourcentage restant                       |
+| `0x02` | GPS                   | Latitude, longitude, vitesse, cap et altitude                                       |
+| `0x29` | Device Information    | Nom du périphérique, version du firmware et révision matérielle                 |
 
 ### Adresses CRSF utiles
 
 Les valeurs suivantes sont des **adresses de périphériques CRSF**, et non des adresses I²C :
 
-| Adresse | Périphérique |
-|---:|---|
-| `0x00` | Diffusion générale |
-| `0xC8` | Contrôleur de vol / contrôleur principal |
-| `0xEA` | Radiocommande ou handset EdgeTX |
-| `0xEC` | Récepteur CRSF / ExpressLRS |
-| `0xEE` | Module émetteur CRSF |
+|  Adresse | Périphérique                                    |
+| -------: | ------------------------------------------------- |
+| `0x00` | Diffusion générale                              |
+| `0xC8` | Contrôleur de vol / contrôleur principal        |
+| `0xEA` | Radiocommande ou handset EdgeTX                   |
+| `0xEC` | Récepteur CRSF / ExpressLRS                      |
+| `0xEE` | Module émetteur CRSF                             |
 | `0xEF` | Adresse non standard utilisée par ExpressLRS Lua |
 
 Broches UART utilisées dans le programme :
 
 | Signal | GPIO ESP32-C6 |
-|---|---:|
-| RX | 17 |
-| TX | 16 |
+| ------ | ------------: |
+| RX     |            17 |
+| TX     |            16 |
 
 ![Illustration du protocole CRSF](assets/protocols/crsf.png)
 
@@ -405,14 +405,14 @@ Le canal de direction commande deux sorties :
 
 ## Affectation de la radiocommande
 
-| Canal CRSF | Fonction | Valeurs utilisées dans le code |
-|---:|---|---|
-| **1** | Direction | `< 1200`, zone neutre, `> 1600` |
-| **3** | Accélération | Environ `990` à `2011` |
-| **5** | Mise en marche | `1000` = arrêt, `2000` = marche |
-| **6** | Mode de vitesse | `1000` = Éco, `1503` = Normal, `2000` = Max dans le code actuel |
-| **7** | Marche arrière | `≤ 1000` = avant, `> 1000` = arrière |
-| **8** | Arrêt d’urgence / frein | `2000` = activation |
+|  Canal CRSF | Fonction                  | Valeurs utilisées dans le code                                        |
+| ----------: | ------------------------- | ---------------------------------------------------------------------- |
+| **1** | Direction                 | `< 1200`, zone neutre, `> 1600`                                    |
+| **3** | Accélération            | Environ`990` à `2011`                                             |
+| **5** | Mise en marche            | `1000` = arrêt, `2000` = marche                                   |
+| **6** | Mode de vitesse           | `1000` = Éco, `1503` = Normal, `2000` = Max dans le code actuel |
+| **7** | Marche arrière           | `≤ 1000` = avant, `> 1000` = arrière                             |
+| **8** | Arrêt d’urgence / frein | `2000` = activation                                                  |
 
 Ces seuils doivent être recalibrés si la radiocommande, les mixages ou la configuration ExpressLRS changent. Il est préférable d’utiliser des plages avec tolérance plutôt que des comparaisons exactes à `1000`, `1503` ou `2000`.
 
@@ -420,16 +420,16 @@ Ces seuils doivent être recalibrés si la radiocommande, les mixages ou la conf
 
 Le programme construit un octet `relayState`, puis l’envoie au PCF8574 à l’adresse I²C `0x38`.
 
-| Bit PCF8574 | Masque | Fonction dans le programme |
-|---:|---:|---|
-| **0** | `0b00000001` | Mise en marche générale / keyswitch |
+| Bit PCF8574 |         Masque | Fonction dans le programme                                         |
+| ----------: | -------------: | ------------------------------------------------------------------ |
+| **0** | `0b00000001` | Mise en marche générale / keyswitch                              |
 | **1** | `0b00000010` | Relais K1 de sélection de vitesse, nommé Max dans le code actuel |
-| **2** | `0b00000100` | Relais K2, mode Éco / vitesse faible |
-| **3** | `0b00001000` | Marche arrière |
-| **4** | `0b00010000` | Frein ou arrêt d’urgence |
-| **5** | `0b00100000` | Vérin dans un sens |
-| **6** | `0b01000000` | Vérin dans l’autre sens |
-| **7** | `0b10000000` | Non utilisé dans le programme actuel |
+| **2** | `0b00000100` | Relais K2, mode Éco / vitesse faible                              |
+| **3** | `0b00001000` | Marche arrière                                                    |
+| **4** | `0b00010000` | Frein ou arrêt d’urgence                                         |
+| **5** | `0b00100000` | Vérin dans un sens                                                |
+| **6** | `0b01000000` | Vérin dans l’autre sens                                          |
+| **7** | `0b10000000` | Non utilisé dans le programme actuel                              |
 
 Le niveau logique réellement actif dépend de l’étage de commande et du câblage des relais. Il faut vérifier chaque sortie hors puissance avant de connecter le moteur et le vérin.
 
@@ -438,11 +438,11 @@ Le niveau logique réellement actif dépend de l’étage de commande et du câb
 Le DAC reçoit une commande 16 bits contenant les bits de configuration et la valeur 12 bits.
 
 | Signal SPI | GPIO ESP32-C6 |
-|---|---:|
-| MOSI | 18 |
-| SCK | 19 |
-| CS | 0 |
-| MISO | Non utilisé |
+| ---------- | ------------: |
+| MOSI       |            18 |
+| SCK        |            19 |
+| CS         |             0 |
+| MISO       |  Non utilisé |
 
 ![Illustration SPI](assets/protocols/spi.png)
 
@@ -474,13 +474,60 @@ Le système utilise une batterie principale de **48 V**. La carte d’alimentati
 
 La carte centralise l’ESP32-C6, les interfaces UART/SPI/I²C, les circuits d’adaptation et les relais. Les borniers assurent la connexion au contrôleur moteur, au vérin et aux alimentations.
 
+### Schéma de la carte de commande
+
+La carte de commande est divisée en deux parties complémentaires : la partie logique, chargée du traitement des commandes, et la partie puissance, chargée de piloter les relais du moteur et du gouvernail.
+
+#### Partie logique et génération de la consigne moteur
+
+Cette première partie regroupe l’ESP32-C6, le récepteur ExpressLRS, le DAC MCP4921, l’amplificateur MCP6V01 et l’expandeur d’entrées-sorties PCF8574.
+
+![Partie logique de la carte de commande](assets/hardware/controller-board_1.png)
+
+L’ESP32-C6 reçoit les commandes de la radiocommande par l’intermédiaire du récepteur ExpressLRS et du protocole CRSF. Il traite ensuite les valeurs des canaux pour commander le moteur et le gouvernail.
+
+Le DAC MCP4921 convertit la consigne numérique de l’ESP32 en une tension analogique. Cette tension est adaptée par l’amplificateur opérationnel MCP6V01 avant d’être envoyée vers l’entrée `ACCELERATOR` du contrôleur moteur.
+
+Le PCF8574 communique avec l’ESP32 par le bus I²C. Il permet de commander plusieurs fonctions supplémentaires sans utiliser directement toutes les broches du microcontrôleur :
+
+- mise en marche du contrôleur ;
+- marche arrière ;
+- freinage et arrêt ;
+- sélection des vitesses ;
+- éclairage ;
+- signal d’avertissement ;
+- direction gauche et droite.
+
+#### Partie puissance et commande des relais
+
+La deuxième partie contient les étages de commande des relais 24 V.
+
+![Partie puissance et relais de la carte](assets/hardware/controller-board_2.png)
+
+Chaque relais est piloté par un transistor MOSFET `2N7000`. L’ESP32 ou le PCF8574 commande la grille du transistor, qui permet ensuite d’alimenter la bobine du relais.
+
+Une diode de roue libre `1N5817` est placée en parallèle avec chaque bobine afin de protéger le transistor contre la surtension générée lors de la coupure du relais.
+
+Les relais assurent les fonctions suivantes :
+
+| Relais   | Fonction                                |
+| -------- | --------------------------------------- |
+| K1       | Mise en marche du contrôleur moteur    |
+| K2       | Marche arrière                         |
+| K3       | Arrêt ou freinage                      |
+| K4       | Signal d’avertissement                 |
+| K5       | Éclairage                              |
+| K6 et K7 | Sélection des niveaux de vitesse       |
+| K8 et K9 | Commande gauche et droite du gouvernail |
+
+Les relais K8 et K9 permettent d’inverser la polarité appliquée au vérin électrique. Cette inversion commande la sortie ou la rentrée de la tige du vérin et permet de diriger l’orque.
+
 ### Fichiers Autodesk EAGLE
 
 #### Carte de commande moteur et gouvernail
 
 - [`orca-control-board.sch`](hardware/eagle/control-board/orca-control-board.sch) : schéma électronique ;
 - [`orca-control-board.brd`](hardware/eagle/control-board/orca-control-board.brd) : routage du circuit imprimé ;
-- [`orca-control-board.pro`](hardware/eagle/control-board/orca-control-board.pro) : fichier de projet EAGLE.
 
 #### Carte d’alimentation
 
@@ -545,7 +592,6 @@ Le dépôt ne contient ni présentation PowerPoint ni dossier de documentation s
    ```text
    firmware/orca-controller/orca-controller.ino
    ```
-
 3. Sélectionner la carte ESP32-C6 appropriée.
 4. Vérifier toutes les broches selon le schéma et la carte réelle.
 5. Compiler et téléverser le programme.
@@ -567,18 +613,18 @@ Le dépôt ne contient ni présentation PowerPoint ni dossier de documentation s
 
 Mesures relevées pendant les essais du prototype :
 
-| Test | Valeur attendue | Valeur obtenue | Résultat |
-|---|---:|---:|---|
-| Alimentation 3,3 V | 3,3 V | 3,29 V | Validé |
-| Alimentation 5 V | 5 V | 5,11 V | Validé |
-| Sortie DAC | 0,73 à 2,80 V | 0,72 à 2,78 V | Validé |
-| Entrée accélérateur après adaptation | 1,00 à 3,84 V | 1,00 à 3,83 V | Validé |
-| Réception des trames CRSF | Trames décodables | Observation UART à 420 kbaud | Validé sur banc |
-| Rotation normale du moteur | Fonctionnement attendu | OK | Validé |
-| Inversion du sens | Fonctionnement attendu | OK | Validé |
-| Changement de mode de vitesse | Variation selon la sélection | OK, correspondance des noms à vérifier | Partiellement validé |
-| Arrêt d’urgence / frein | Arrêt attendu | OK pendant les essais | Validé sur prototype |
-| Stabilité de vitesse | Vitesse constante | Légère variation observée | À améliorer |
+| Test                                     |               Valeur attendue |                           Valeur obtenue | Résultat             |
+| ---------------------------------------- | ----------------------------: | ---------------------------------------: | --------------------- |
+| Alimentation 3,3 V                       |                         3,3 V |                                   3,29 V | Validé               |
+| Alimentation 5 V                         |                           5 V |                                   5,11 V | Validé               |
+| Sortie DAC                               |                0,73 à 2,80 V |                           0,72 à 2,78 V | Validé               |
+| Entrée accélérateur après adaptation |                1,00 à 3,84 V |                           1,00 à 3,83 V | Validé               |
+| Réception des trames CRSF               |            Trames décodables |            Observation UART à 420 kbaud | Validé sur banc      |
+| Rotation normale du moteur               |        Fonctionnement attendu |                                       OK | Validé               |
+| Inversion du sens                        |        Fonctionnement attendu |                                       OK | Validé               |
+| Changement de mode de vitesse            | Variation selon la sélection | OK, correspondance des noms à vérifier | Partiellement validé |
+| Arrêt d’urgence / frein                |                Arrêt attendu |                    OK pendant les essais | Validé sur prototype |
+| Stabilité de vitesse                    |             Vitesse constante |             Légère variation observée | À améliorer         |
 
 Ces résultats concernent des essais de prototype. Ils ne remplacent pas une qualification en charge, une validation thermique, des essais d’étanchéité ni des essais aquatiques encadrés.
 
