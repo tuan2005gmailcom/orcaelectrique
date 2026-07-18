@@ -1,0 +1,27 @@
+# Operating-system files
+.DS_Store
+Thumbs.db
+
+# Editors and temporary files
+.vscode/
+.idea/
+*.swp
+*.tmp
+~$*
+
+# EAGLE backups and lock files
+*.bak
+*.b#*
+*.s#*
+*.l#*
+*.lck
+
+# Arduino / PlatformIO build output
+build/
+.pio/
+*.elf
+*.hex
+*.bin
+
+# Archives generated locally
+*.zip
